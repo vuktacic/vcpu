@@ -1,0 +1,2873 @@
+{
+  "creator": "Next Generation Place and Route (Version nextpnr-0.11.1-146-gff473630)",
+  "modules": {
+    "top": {
+      "settings": {
+        "route": "00000000000000000000000000000001",
+        "router/tmg_ripup": "0 ",
+        "router1/useEstimate": "1 ",
+        "router1/fullCleanupReroute": "1 ",
+        "router1/cleanupReroute": "1 ",
+        "router1/maxIterCnt": "200",
+        "place": "00000000000000000000000000000001",
+        "placer1/startTemp": "1.000000",
+        "placer1/minBelsForGridPick": "64",
+        "placer1/netShareWeight": "0.000000",
+        "placer1/constraintWeight": "10.000000",
+        "placerHeap/cellPlacementTimeout": "8",
+        "placerHeap/noCtrlSet": "0 ",
+        "placerHeap/netShareWeight": "0.000000",
+        "placerHeap/parallelRefine": "0 ",
+        "pack": "00000000000000000000000000000001",
+        "synth": "00000000000000000000000000000001",
+        "placerHeap/timingWeight": "10 ",
+        "placerHeap/criticalityExponent": "2",
+        "placerHeap/beta": "0.900000",
+        "placerHeap/alpha": "0.100000",
+        "seed": "0011000101000001010110010010011001010011010110001001011110010011",
+        "arch.type": " ",
+        "arch.name": "himbaechel",
+        "router": "default",
+        "placer": "heap",
+        "auto_freq": "00000000000000000000000000000000",
+        "timing_driven": "00000000000000000000000000000001",
+        "target_freq": "12000000.000000",
+        "cst.filename": "blink.cst",
+        "packer.partno": "GW2AR-LV18QN88C8/I7",
+        "packer.chipdb": "GW2A-18C",
+        "packer.arch": "himbaechel/gowin"
+      },
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "blink.v:3.1-16.10"
+      },
+      "ports": {
+        "led": {
+          "direction": "output",
+          "bits": [ 9694, 9691, 9688, 9685, 9682, 9679 ]
+        },
+        "clk": {
+          "direction": "input",
+          "bits": [ 9533 ]
+        }
+      },
+      "cells": {
+        "counter_DFF_Q_9_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X3Y43/LUT2"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 9762 ],
+            "I3": [ 9670 ]
+          }
+        },
+        "clk_IBUF_I_O_BUFG": {
+          "hide_name": 0,
+          "type": "BUFG",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X0Y27/BUFG0"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [  ],
+            "I": [ 9749 ]
+          }
+        },
+        "counter_DFF_Q_1_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X5Y44/LUT4"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 9778 ],
+            "I3": [ 9545 ]
+          }
+        },
+        "counter_DFF_Q_11_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X3Y43/LUT0"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 9776 ],
+            "I3": [ 9556 ]
+          }
+        },
+        "counter_DFF_Q_17_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X3Y43/LUT5"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 9774 ],
+            "I3": [ 9586 ]
+          }
+        },
+        "counter_DFF_Q_18_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X2Y43/LUT2"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 9772 ],
+            "I3": [ 9591 ]
+          }
+        },
+        "counter_DFF_Q_20_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X2Y43/LUT3"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 9770 ],
+            "I3": [ 9607 ]
+          }
+        },
+        "counter_DFF_Q_24_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X1Y43/LUT4"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 9768 ],
+            "I3": [ 9627 ]
+          }
+        },
+        "counter_DFF_Q_3_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X4Y43/LUT3"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 9766 ],
+            "I3": [ 9640 ]
+          }
+        },
+        "counter_DFF_Q_4_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X4Y43/LUT5"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 9764 ],
+            "I3": [ 9645 ]
+          }
+        },
+        "counter_DFF_Q_D_ALU_SUM_DUMMY_ALULC": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "ALU_MODE": "C2L"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X5Y44/ALU3"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "counter_DFF_Q_24_D_ALU_SUM_CIN_ALU_COUT_HEAD_ALULC": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "ALU_MODE": "C2L"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y44/ALU0"
+          },
+          "port_directions": {
+            "I2": "input",
+            "COUT": "output"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "COUT": [ 9718 ]
+          }
+        },
+        "GSR": {
+          "hide_name": 0,
+          "type": "GSR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000010",
+            "NEXTPNR_BEL": "X50Y27/GSR"
+          },
+          "port_directions": {
+            "GSRI": "input"
+          },
+          "connections": {
+            "GSRI": [ 9713 ]
+          }
+        },
+        "led_OBUF_O_I_LUT1_F_5": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y49/LUT6",
+            "src": "/usr/bin/../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 9542 ],
+            "F": [ 9678 ]
+          }
+        },
+        "led_OBUF_O_I_LUT1_F_4": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y49/LUT7",
+            "src": "/usr/bin/../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 9546 ],
+            "F": [ 9681 ]
+          }
+        },
+        "led_OBUF_O_I_LUT1_F_3": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y46/LUT3",
+            "src": "/usr/bin/../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 9651 ],
+            "F": [ 9693 ]
+          }
+        },
+        "led_OBUF_O_I_LUT1_F_2": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y46/LUT6",
+            "src": "/usr/bin/../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 9646 ],
+            "F": [ 9690 ]
+          }
+        },
+        "led_OBUF_O_I_LUT1_F_1": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y46/LUT2",
+            "src": "/usr/bin/../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 9641 ],
+            "F": [ 9687 ]
+          }
+        },
+        "led_OBUF_O_I_LUT1_F": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y47/LUT4",
+            "src": "/usr/bin/../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 9605 ],
+            "F": [ 9684 ]
+          }
+        },
+        "led_OBUF_O_5": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y46/IOBA",
+            "src": "blink.v:5.23-5.26",
+            "&IO_TYPE=LVCMOS33": "00000000000000000000000000000001",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 9694 ],
+            "I": [ 9693 ]
+          }
+        },
+        "led_OBUF_O_4": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y46/IOBB",
+            "src": "blink.v:5.23-5.26",
+            "&IO_TYPE=LVCMOS33": "00000000000000000000000000000001",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 9691 ],
+            "I": [ 9690 ]
+          }
+        },
+        "led_OBUF_O_3": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y48/IOBA",
+            "src": "blink.v:5.23-5.26",
+            "&IO_TYPE=LVCMOS33": "00000000000000000000000000000001",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 9688 ],
+            "I": [ 9687 ]
+          }
+        },
+        "led_OBUF_O_2": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y48/IOBB",
+            "src": "blink.v:5.23-5.26",
+            "&IO_TYPE=LVCMOS33": "00000000000000000000000000000001",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 9685 ],
+            "I": [ 9684 ]
+          }
+        },
+        "led_OBUF_O_1": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y50/IOBA",
+            "src": "blink.v:5.23-5.26",
+            "&IO_TYPE=LVCMOS33": "00000000000000000000000000000001",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 9682 ],
+            "I": [ 9681 ]
+          }
+        },
+        "led_OBUF_O": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y50/IOBB",
+            "src": "blink.v:5.23-5.26",
+            "&IO_TYPE=LVCMOS33": "00000000000000000000000000000001",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 9679 ],
+            "I": [ 9678 ]
+          }
+        },
+        "$PACKER_GND_DRV": {
+          "hide_name": 1,
+          "type": "GOWIN_GND",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000010",
+            "NEXTPNR_BEL": "X0Y0/GND"
+          },
+          "port_directions": {
+            "G": "output"
+          },
+          "connections": {
+            "G": [ 9714 ]
+          }
+        },
+        "$PACKER_VCC_DRV": {
+          "hide_name": 1,
+          "type": "GOWIN_VCC",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000010",
+            "NEXTPNR_BEL": "X0Y0/VCC"
+          },
+          "port_directions": {
+            "V": "output"
+          },
+          "connections": {
+            "V": [ 9713 ]
+          }
+        },
+        "counter_DFF_Q_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X5Y44/ALU2",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9541 ],
+            "I3": [  ],
+            "I1": [ 9542 ],
+            "I0": [  ],
+            "COUT": [ 9674 ],
+            "CIN": [ 9602 ]
+          }
+        },
+        "counter_DFF_Q_9_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y44/ALU5",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9670 ],
+            "I3": [  ],
+            "I1": [ 9671 ],
+            "I0": [  ],
+            "COUT": [ 9668 ],
+            "CIN": [ 9552 ]
+          }
+        },
+        "counter_DFF_Q_9": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y43/DFF2",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9671 ],
+            "D": [ 9762 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_8_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y44/ALU0",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9665 ],
+            "I3": [  ],
+            "I1": [ 9666 ],
+            "I0": [  ],
+            "COUT": [ 9663 ],
+            "CIN": [ 9668 ]
+          }
+        },
+        "counter_DFF_Q_8": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y44/DFF0",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9666 ],
+            "D": [ 9665 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_7_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y44/ALU1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9660 ],
+            "I3": [  ],
+            "I1": [ 9661 ],
+            "I0": [  ],
+            "COUT": [ 9658 ],
+            "CIN": [ 9663 ]
+          }
+        },
+        "counter_DFF_Q_7": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y44/DFF1",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9661 ],
+            "D": [ 9660 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_6_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y44/ALU2",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9655 ],
+            "I3": [  ],
+            "I1": [ 9656 ],
+            "I0": [  ],
+            "COUT": [ 9653 ],
+            "CIN": [ 9658 ]
+          }
+        },
+        "counter_DFF_Q_6": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y44/DFF2",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9656 ],
+            "D": [ 9655 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_5_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y44/ALU3",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9650 ],
+            "I3": [  ],
+            "I1": [ 9651 ],
+            "I0": [  ],
+            "COUT": [ 9648 ],
+            "CIN": [ 9653 ]
+          }
+        },
+        "counter_DFF_Q_5": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y44/DFF3",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9651 ],
+            "D": [ 9650 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_4_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y44/ALU4",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9645 ],
+            "I3": [  ],
+            "I1": [ 9646 ],
+            "I0": [  ],
+            "COUT": [ 9643 ],
+            "CIN": [ 9648 ]
+          }
+        },
+        "counter_DFF_Q_4": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y43/DFF5",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9646 ],
+            "D": [ 9764 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_3_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y44/ALU5",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9640 ],
+            "I3": [  ],
+            "I1": [ 9641 ],
+            "I0": [  ],
+            "COUT": [ 9638 ],
+            "CIN": [ 9643 ]
+          }
+        },
+        "counter_DFF_Q_3": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y43/DFF3",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9641 ],
+            "D": [ 9766 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_2_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X5Y44/ALU0",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9604 ],
+            "I3": [  ],
+            "I1": [ 9605 ],
+            "I0": [  ],
+            "COUT": [ 9601 ],
+            "CIN": [ 9638 ]
+          }
+        },
+        "counter_DFF_Q_25_D_LUT1_F": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y43/LUT0",
+            "src": "/usr/bin/../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 9632 ],
+            "F": [ 9635 ]
+          }
+        },
+        "counter_DFF_Q_25": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y43/DFF0",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9632 ],
+            "D": [ 9635 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_24_D_ALU_SUM_CIN_ALU_COUT": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000000011000000111111",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y44/ALU1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9633 ],
+            "I3": [  ],
+            "I1": [ 9632 ],
+            "I0": [  ],
+            "COUT": [ 9630 ],
+            "CIN": [ 9718 ]
+          }
+        },
+        "counter_DFF_Q_24_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y44/ALU2",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9627 ],
+            "I3": [  ],
+            "I1": [ 9628 ],
+            "I0": [  ],
+            "COUT": [ 9625 ],
+            "CIN": [ 9630 ]
+          }
+        },
+        "counter_DFF_Q_24": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y43/DFF4",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9628 ],
+            "D": [ 9768 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_23_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y44/ALU3",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9622 ],
+            "I3": [  ],
+            "I1": [ 9623 ],
+            "I0": [  ],
+            "COUT": [ 9620 ],
+            "CIN": [ 9625 ]
+          }
+        },
+        "counter_DFF_Q_23": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y44/DFF3",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9623 ],
+            "D": [ 9622 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_22_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y44/ALU4",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9617 ],
+            "I3": [  ],
+            "I1": [ 9618 ],
+            "I0": [  ],
+            "COUT": [ 9615 ],
+            "CIN": [ 9620 ]
+          }
+        },
+        "counter_DFF_Q_22": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y44/DFF4",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9618 ],
+            "D": [ 9617 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_21_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y44/ALU5",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9612 ],
+            "I3": [  ],
+            "I1": [ 9613 ],
+            "I0": [  ],
+            "COUT": [ 9610 ],
+            "CIN": [ 9615 ]
+          }
+        },
+        "counter_DFF_Q_21": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y44/DFF5",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9613 ],
+            "D": [ 9612 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_20_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y44/ALU0",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9607 ],
+            "I3": [  ],
+            "I1": [ 9608 ],
+            "I0": [  ],
+            "COUT": [ 9599 ],
+            "CIN": [ 9610 ]
+          }
+        },
+        "counter_DFF_Q_20": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y43/DFF3",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9608 ],
+            "D": [ 9770 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_2": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X5Y44/DFF0",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9605 ],
+            "D": [ 9604 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_1_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X5Y44/ALU1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9545 ],
+            "I3": [  ],
+            "I1": [ 9546 ],
+            "I0": [  ],
+            "COUT": [ 9602 ],
+            "CIN": [ 9601 ]
+          }
+        },
+        "counter_DFF_Q_19_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y44/ALU1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9596 ],
+            "I3": [  ],
+            "I1": [ 9597 ],
+            "I0": [  ],
+            "COUT": [ 9594 ],
+            "CIN": [ 9599 ]
+          }
+        },
+        "counter_DFF_Q_19": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y44/DFF1",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9597 ],
+            "D": [ 9596 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_18_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y44/ALU2",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9591 ],
+            "I3": [  ],
+            "I1": [ 9592 ],
+            "I0": [  ],
+            "COUT": [ 9589 ],
+            "CIN": [ 9594 ]
+          }
+        },
+        "counter_DFF_Q_18": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y43/DFF2",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9592 ],
+            "D": [ 9772 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_17_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y44/ALU3",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9586 ],
+            "I3": [  ],
+            "I1": [ 9587 ],
+            "I0": [  ],
+            "COUT": [ 9584 ],
+            "CIN": [ 9589 ]
+          }
+        },
+        "counter_DFF_Q_17": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y43/DFF5",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9587 ],
+            "D": [ 9774 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_16_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y44/ALU4",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9581 ],
+            "I3": [  ],
+            "I1": [ 9582 ],
+            "I0": [  ],
+            "COUT": [ 9579 ],
+            "CIN": [ 9584 ]
+          }
+        },
+        "counter_DFF_Q_16": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y44/DFF4",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9582 ],
+            "D": [ 9581 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_15_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y44/ALU5",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9576 ],
+            "I3": [  ],
+            "I1": [ 9577 ],
+            "I0": [  ],
+            "COUT": [ 9574 ],
+            "CIN": [ 9579 ]
+          }
+        },
+        "counter_DFF_Q_15": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y44/DFF5",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9577 ],
+            "D": [ 9576 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_14_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y44/ALU0",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9571 ],
+            "I3": [  ],
+            "I1": [ 9572 ],
+            "I0": [  ],
+            "COUT": [ 9569 ],
+            "CIN": [ 9574 ]
+          }
+        },
+        "counter_DFF_Q_14": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y44/DFF0",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9572 ],
+            "D": [ 9571 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_13_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y44/ALU1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9566 ],
+            "I3": [  ],
+            "I1": [ 9567 ],
+            "I0": [  ],
+            "COUT": [ 9564 ],
+            "CIN": [ 9569 ]
+          }
+        },
+        "counter_DFF_Q_13": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y44/DFF1",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9567 ],
+            "D": [ 9566 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_12_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y44/ALU2",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9561 ],
+            "I3": [  ],
+            "I1": [ 9562 ],
+            "I0": [  ],
+            "COUT": [ 9559 ],
+            "CIN": [ 9564 ]
+          }
+        },
+        "counter_DFF_Q_12": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y44/DFF2",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9562 ],
+            "D": [ 9561 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_11_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y44/ALU3",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9556 ],
+            "I3": [  ],
+            "I1": [ 9557 ],
+            "I0": [  ],
+            "COUT": [ 9551 ],
+            "CIN": [ 9559 ]
+          }
+        },
+        "counter_DFF_Q_11": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y43/DFF0",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9557 ],
+            "D": [ 9776 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_10_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000011000000",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y44/ALU4",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 9713 ],
+            "SUM": [ 9548 ],
+            "I3": [  ],
+            "I1": [ 9549 ],
+            "I0": [  ],
+            "COUT": [ 9552 ],
+            "CIN": [ 9551 ]
+          }
+        },
+        "counter_DFF_Q_10": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y44/DFF4",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9549 ],
+            "D": [ 9548 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q_1": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X5Y44/DFF4",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9546 ],
+            "D": [ 9778 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "counter_DFF_Q": {
+          "hide_name": 0,
+          "type": "DFF",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X5Y44/DFF2",
+            "src": "blink.v:10.5-12.8|/usr/bin/../share/yosys/gowin/cells_map.v:13.6-13.47",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "Q": [ 9542 ],
+            "D": [ 9541 ],
+            "CLK": [ 9538 ]
+          }
+        },
+        "clk_IBUF_I": {
+          "hide_name": 0,
+          "type": "IBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y6/IOBA",
+            "src": "blink.v:4.16-4.19",
+            "&IO_TYPE=LVCMOS33": "00000000000000000000000000000001",
+            "&PULL_MODE=UP": "00000000000000000000000000000001",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 9538 ],
+            "I": [ 9533 ]
+          }
+        }
+      },
+      "netnames": {
+        "counter_DFF_Q_1$conn$D": {
+          "hide_name": 0,
+          "bits": [ 9778 ] ,
+          "attributes": {
+            "ROUTING": "X5Y44/F4;;1;X5Y44/XD4;X5Y44/XD4/F4;1"
+          }
+        },
+        "counter_DFF_Q_11$conn$D": {
+          "hide_name": 0,
+          "bits": [ 9776 ] ,
+          "attributes": {
+            "ROUTING": "X3Y43/F0;;1;X3Y43/XD0;X3Y43/XD0/F0;1"
+          }
+        },
+        "counter_DFF_Q_17$conn$D": {
+          "hide_name": 0,
+          "bits": [ 9774 ] ,
+          "attributes": {
+            "ROUTING": "X3Y43/F5;;1;X3Y43/XD5;X3Y43/XD5/F5;1"
+          }
+        },
+        "counter_DFF_Q_18$conn$D": {
+          "hide_name": 0,
+          "bits": [ 9772 ] ,
+          "attributes": {
+            "ROUTING": "X2Y43/F2;;1;X2Y43/XD2;X2Y43/XD2/F2;1"
+          }
+        },
+        "counter_DFF_Q_20$conn$D": {
+          "hide_name": 0,
+          "bits": [ 9770 ] ,
+          "attributes": {
+            "ROUTING": "X2Y43/F3;;1;X2Y43/XD3;X2Y43/XD3/F3;1"
+          }
+        },
+        "counter_DFF_Q_24$conn$D": {
+          "hide_name": 0,
+          "bits": [ 9768 ] ,
+          "attributes": {
+            "ROUTING": "X1Y43/F4;;1;X1Y43/XD4;X1Y43/XD4/F4;1"
+          }
+        },
+        "counter_DFF_Q_3$conn$D": {
+          "hide_name": 0,
+          "bits": [ 9766 ] ,
+          "attributes": {
+            "ROUTING": "X4Y43/F3;;1;X4Y43/XD3;X4Y43/XD3/F3;1"
+          }
+        },
+        "counter_DFF_Q_4$conn$D": {
+          "hide_name": 0,
+          "bits": [ 9764 ] ,
+          "attributes": {
+            "ROUTING": "X4Y43/F5;;1;X4Y43/XD5;X4Y43/XD5/F5;1"
+          }
+        },
+        "counter_DFF_Q_9$conn$D": {
+          "hide_name": 0,
+          "bits": [ 9762 ] ,
+          "attributes": {
+            "ROUTING": "X3Y43/F2;;1;X3Y43/XD2;X3Y43/XD2/F2;1"
+          }
+        },
+        "clk_IBUF_I_O_BUFG$conn$I": {
+          "hide_name": 0,
+          "bits": [ 9749 ] ,
+          "attributes": {
+            "ROUTING": " "
+          }
+        },
+        "counter_DFF_Q_24_D_ALU_SUM_CIN_ALU_COUT_HEAD_ALULC": {
+          "hide_name": 0,
+          "bits": [ 9718 ] ,
+          "attributes": {
+            "ROUTING": "X1Y44/COUT0;;1"
+          }
+        },
+        "led[0]": {
+          "hide_name": 0,
+          "bits": [ 9694 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "blink.v:5.23-5.26"
+          }
+        },
+        "led_OBUF_O_I[0]": {
+          "hide_name": 0,
+          "bits": [ 9693 ] ,
+          "attributes": {
+            "ROUTING": "X2Y46/F3;;1;X2Y46/W230;X2Y46/W230/F3;1;X0Y46/X02;X0Y46/X02/W232;1;X0Y46/A0;X0Y46/A0/X02;1"
+          }
+        },
+        "led[1]": {
+          "hide_name": 0,
+          "bits": [ 9691 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "blink.v:5.23-5.26"
+          }
+        },
+        "led_OBUF_O_I[1]": {
+          "hide_name": 0,
+          "bits": [ 9690 ] ,
+          "attributes": {
+            "ROUTING": "X3Y46/F6;;1;X3Y46/W830;X3Y46/W830/F6;1;X0Y46/S260;X0Y46/S260/E834;1;X0Y46/D1;X0Y46/D1/S260;1"
+          }
+        },
+        "led[2]": {
+          "hide_name": 0,
+          "bits": [ 9688 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "blink.v:5.23-5.26"
+          }
+        },
+        "led_OBUF_O_I[2]": {
+          "hide_name": 0,
+          "bits": [ 9687 ] ,
+          "attributes": {
+            "ROUTING": "X2Y46/F2;;1;X2Y46/S220;X2Y46/S220/F2;1;X2Y48/W220;X2Y48/W220/S222;1;X0Y48/X01;X0Y48/X01/W222;1;X0Y48/A0;X0Y48/A0/X01;1"
+          }
+        },
+        "led[3]": {
+          "hide_name": 0,
+          "bits": [ 9685 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "blink.v:5.23-5.26"
+          }
+        },
+        "led_OBUF_O_I[3]": {
+          "hide_name": 0,
+          "bits": [ 9684 ] ,
+          "attributes": {
+            "ROUTING": "X4Y47/F4;;1;X4Y47/W820;X4Y47/W820/F4;1;X0Y47/S270;X0Y47/S270/W824;1;X0Y48/X06;X0Y48/X06/S271;1;X0Y48/D1;X0Y48/D1/X06;1"
+          }
+        },
+        "led[4]": {
+          "hide_name": 0,
+          "bits": [ 9682 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "blink.v:5.23-5.26"
+          }
+        },
+        "led_OBUF_O_I[4]": {
+          "hide_name": 0,
+          "bits": [ 9681 ] ,
+          "attributes": {
+            "ROUTING": "X2Y49/F7;;1;X2Y49/W270;X2Y49/W270/F7;1;X0Y49/S270;X0Y49/S270/W272;1;X0Y50/A0;X0Y50/A0/S271;1"
+          }
+        },
+        "led[5]": {
+          "hide_name": 0,
+          "bits": [ 9679 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "blink.v:5.23-5.26"
+          }
+        },
+        "led_OBUF_O_I[5]": {
+          "hide_name": 0,
+          "bits": [ 9678 ] ,
+          "attributes": {
+            "ROUTING": "X3Y49/F6;;1;X3Y49/W830;X3Y49/W830/F6;1;X0Y49/S260;X0Y49/S260/E834;1;X0Y50/X03;X0Y50/X03/S261;1;X0Y50/D1;X0Y50/D1/X03;1"
+          }
+        },
+        "counter_DFF_Q_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9674 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "unused_bits": "0 ",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[16]": {
+          "hide_name": 0,
+          "bits": [ 9671 ] ,
+          "attributes": {
+            "ROUTING": "X3Y43/Q2;;1;X3Y43/SN20;X3Y43/SN20/Q2;1;X3Y44/B5;X3Y44/B5/S121;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_9_D": {
+          "hide_name": 0,
+          "bits": [ 9670 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/F5;;1;X3Y44/N100;X3Y44/N100/F5;1;X3Y43/D2;X3Y43/D2/N101;1"
+          }
+        },
+        "counter_DFF_Q_9_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9668 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/CIN0;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[17]": {
+          "hide_name": 0,
+          "bits": [ 9666 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/Q0;;1;X4Y44/S100;X4Y44/S100/Q0;1;X4Y44/B0;X4Y44/B0/S100;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_8_D": {
+          "hide_name": 0,
+          "bits": [ 9665 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/F0;;1;X4Y44/XD0;X4Y44/XD0/F0;1"
+          }
+        },
+        "counter_DFF_Q_8_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9663 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/COUT0;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[18]": {
+          "hide_name": 0,
+          "bits": [ 9661 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/Q1;;1;X4Y44/B1;X4Y44/B1/Q1;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_7_D": {
+          "hide_name": 0,
+          "bits": [ 9660 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/F1;;1;X4Y44/XD1;X4Y44/XD1/F1;1"
+          }
+        },
+        "counter_DFF_Q_7_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9658 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/COUT1;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[19]": {
+          "hide_name": 0,
+          "bits": [ 9656 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/Q2;;1;X4Y44/S130;X4Y44/S130/Q2;1;X4Y44/B2;X4Y44/B2/S130;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_6_D": {
+          "hide_name": 0,
+          "bits": [ 9655 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/F2;;1;X4Y44/XD2;X4Y44/XD2/F2;1"
+          }
+        },
+        "counter_DFF_Q_6_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9653 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/COUT2;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[20]": {
+          "hide_name": 0,
+          "bits": [ 9651 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/W230;X4Y44/W230/Q3;1;X2Y44/S230;X2Y44/S230/W232;1;X2Y46/X02;X2Y46/X02/S232;1;X2Y46/A3;X2Y46/A3/X02;1;X4Y44/Q3;;1;X4Y44/B3;X4Y44/B3/Q3;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_5_D": {
+          "hide_name": 0,
+          "bits": [ 9650 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/F3;;1;X4Y44/XD3;X4Y44/XD3/F3;1"
+          }
+        },
+        "counter_DFF_Q_5_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9648 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/COUT3;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[21]": {
+          "hide_name": 0,
+          "bits": [ 9646 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/S220;X4Y44/S220/S121;1;X4Y46/W220;X4Y46/W220/S222;1;X3Y46/X01;X3Y46/X01/W221;1;X3Y46/A6;X3Y46/A6/X01;1;X4Y43/Q5;;1;X4Y43/SN20;X4Y43/SN20/Q5;1;X4Y44/B4;X4Y44/B4/S121;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_4_D": {
+          "hide_name": 0,
+          "bits": [ 9645 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/F4;;1;X4Y44/N130;X4Y44/N130/F4;1;X4Y43/D5;X4Y43/D5/N131;1"
+          }
+        },
+        "counter_DFF_Q_4_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9643 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/COUT4;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[22]": {
+          "hide_name": 0,
+          "bits": [ 9641 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/S250;X4Y44/S250/S111;1;X4Y46/W250;X4Y46/W250/S252;1;X2Y46/A2;X2Y46/A2/W252;1;X4Y43/Q3;;1;X4Y43/SN10;X4Y43/SN10/Q3;1;X4Y44/E250;X4Y44/E250/S111;1;X4Y44/B5;X4Y44/B5/E250;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_3_D": {
+          "hide_name": 0,
+          "bits": [ 9640 ] ,
+          "attributes": {
+            "ROUTING": "X4Y44/F5;;1;X4Y44/N100;X4Y44/N100/F5;1;X4Y43/D3;X4Y43/D3/N101;1"
+          }
+        },
+        "counter_DFF_Q_3_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9638 ] ,
+          "attributes": {
+            "ROUTING": "X5Y44/CIN0;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter_DFF_Q_25_D": {
+          "hide_name": 0,
+          "bits": [ 9635 ] ,
+          "attributes": {
+            "ROUTING": "X1Y43/F0;;1;X1Y43/XD0;X1Y43/XD0/F0;1"
+          }
+        },
+        "counter_DFF_Q_24_D_ALU_SUM_CIN_ALU_COUT_SUM": {
+          "hide_name": 0,
+          "bits": [ 9633 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "unused_bits": "0 "
+          }
+        },
+        "counter[0]": {
+          "hide_name": 0,
+          "bits": [ 9632 ] ,
+          "attributes": {
+            "ROUTING": "X1Y43/N100;X1Y43/N100/Q0;1;X1Y43/A0;X1Y43/A0/N100;1;X1Y43/Q0;;1;X1Y43/S100;X1Y43/S100/Q0;1;X1Y44/S240;X1Y44/S240/S101;1;X1Y44/B1;X1Y44/B1/S240;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_24_D_ALU_SUM_CIN": {
+          "hide_name": 0,
+          "bits": [ 9630 ] ,
+          "attributes": {
+            "ROUTING": "X1Y44/COUT1;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[1]": {
+          "hide_name": 0,
+          "bits": [ 9628 ] ,
+          "attributes": {
+            "ROUTING": "X1Y43/Q4;;1;X1Y43/SN10;X1Y43/SN10/Q4;1;X1Y44/B2;X1Y44/B2/S111;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_24_D": {
+          "hide_name": 0,
+          "bits": [ 9627 ] ,
+          "attributes": {
+            "ROUTING": "X1Y44/F2;;1;X1Y44/N130;X1Y44/N130/F2;1;X1Y43/D4;X1Y43/D4/N131;1"
+          }
+        },
+        "counter_DFF_Q_24_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9625 ] ,
+          "attributes": {
+            "ROUTING": "X1Y44/COUT2;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[2]": {
+          "hide_name": 0,
+          "bits": [ 9623 ] ,
+          "attributes": {
+            "ROUTING": "X1Y44/Q3;;1;X1Y44/B3;X1Y44/B3/Q3;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_23_D": {
+          "hide_name": 0,
+          "bits": [ 9622 ] ,
+          "attributes": {
+            "ROUTING": "X1Y44/F3;;1;X1Y44/XD3;X1Y44/XD3/F3;1"
+          }
+        },
+        "counter_DFF_Q_23_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9620 ] ,
+          "attributes": {
+            "ROUTING": "X1Y44/COUT3;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[3]": {
+          "hide_name": 0,
+          "bits": [ 9618 ] ,
+          "attributes": {
+            "ROUTING": "X1Y44/Q4;;1;X1Y44/X03;X1Y44/X03/Q4;1;X1Y44/B4;X1Y44/B4/X03;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_22_D": {
+          "hide_name": 0,
+          "bits": [ 9617 ] ,
+          "attributes": {
+            "ROUTING": "X1Y44/F4;;1;X1Y44/XD4;X1Y44/XD4/F4;1"
+          }
+        },
+        "counter_DFF_Q_22_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9615 ] ,
+          "attributes": {
+            "ROUTING": "X1Y44/COUT4;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[4]": {
+          "hide_name": 0,
+          "bits": [ 9613 ] ,
+          "attributes": {
+            "ROUTING": "X1Y44/Q5;;1;X1Y44/X08;X1Y44/X08/Q5;1;X1Y44/B5;X1Y44/B5/X08;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_21_D": {
+          "hide_name": 0,
+          "bits": [ 9612 ] ,
+          "attributes": {
+            "ROUTING": "X1Y44/F5;;1;X1Y44/XD5;X1Y44/XD5/F5;1"
+          }
+        },
+        "counter_DFF_Q_21_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9610 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/CIN0;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[5]": {
+          "hide_name": 0,
+          "bits": [ 9608 ] ,
+          "attributes": {
+            "ROUTING": "X2Y43/Q3;;1;X2Y43/S230;X2Y43/S230/Q3;1;X2Y44/B0;X2Y44/B0/S231;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_20_D": {
+          "hide_name": 0,
+          "bits": [ 9607 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/F0;;1;X2Y44/N200;X2Y44/N200/F0;1;X2Y43/D3;X2Y43/D3/N201;1"
+          }
+        },
+        "counter[23]": {
+          "hide_name": 0,
+          "bits": [ 9605 ] ,
+          "attributes": {
+            "ROUTING": "X5Y44/EW10;X5Y44/EW10/Q0;1;X4Y44/S210;X4Y44/S210/W111;1;X4Y46/S210;X4Y46/S210/S212;1;X4Y47/A4;X4Y47/A4/S211;1;X5Y44/Q0;;1;X5Y44/X05;X5Y44/X05/Q0;1;X5Y44/B0;X5Y44/B0/X05;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_2_D": {
+          "hide_name": 0,
+          "bits": [ 9604 ] ,
+          "attributes": {
+            "ROUTING": "X5Y44/F0;;1;X5Y44/XD0;X5Y44/XD0/F0;1"
+          }
+        },
+        "counter_DFF_Q_1_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9602 ] ,
+          "attributes": {
+            "ROUTING": "X5Y44/COUT1;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter_DFF_Q_2_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9601 ] ,
+          "attributes": {
+            "ROUTING": "X5Y44/COUT0;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter_DFF_Q_20_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9599 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/COUT0;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[6]": {
+          "hide_name": 0,
+          "bits": [ 9597 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/Q1;;1;X2Y44/B1;X2Y44/B1/Q1;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_19_D": {
+          "hide_name": 0,
+          "bits": [ 9596 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/F1;;1;X2Y44/XD1;X2Y44/XD1/F1;1"
+          }
+        },
+        "counter_DFF_Q_19_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9594 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/COUT1;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[7]": {
+          "hide_name": 0,
+          "bits": [ 9592 ] ,
+          "attributes": {
+            "ROUTING": "X2Y43/Q2;;1;X2Y43/SN10;X2Y43/SN10/Q2;1;X2Y44/B2;X2Y44/B2/S111;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_18_D": {
+          "hide_name": 0,
+          "bits": [ 9591 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/F2;;1;X2Y44/N100;X2Y44/N100/F2;1;X2Y43/D2;X2Y43/D2/N101;1"
+          }
+        },
+        "counter_DFF_Q_18_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9589 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/COUT2;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[8]": {
+          "hide_name": 0,
+          "bits": [ 9587 ] ,
+          "attributes": {
+            "ROUTING": "X3Y43/Q5;;1;X3Y43/EW10;X3Y43/EW10/Q5;1;X2Y43/S210;X2Y43/S210/W111;1;X2Y44/B3;X2Y44/B3/S211;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_17_D": {
+          "hide_name": 0,
+          "bits": [ 9586 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/F3;;1;X2Y44/E100;X2Y44/E100/F3;1;X3Y44/N240;X3Y44/N240/E101;1;X3Y43/D5;X3Y43/D5/N241;1"
+          }
+        },
+        "counter_DFF_Q_17_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9584 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/COUT3;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[9]": {
+          "hide_name": 0,
+          "bits": [ 9582 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/Q4;;1;X2Y44/X03;X2Y44/X03/Q4;1;X2Y44/B4;X2Y44/B4/X03;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_16_D": {
+          "hide_name": 0,
+          "bits": [ 9581 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/F4;;1;X2Y44/XD4;X2Y44/XD4/F4;1"
+          }
+        },
+        "counter_DFF_Q_16_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9579 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/COUT4;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[10]": {
+          "hide_name": 0,
+          "bits": [ 9577 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/Q5;;1;X2Y44/W100;X2Y44/W100/Q5;1;X2Y44/B5;X2Y44/B5/W100;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_15_D": {
+          "hide_name": 0,
+          "bits": [ 9576 ] ,
+          "attributes": {
+            "ROUTING": "X2Y44/F5;;1;X2Y44/XD5;X2Y44/XD5/F5;1"
+          }
+        },
+        "counter_DFF_Q_15_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9574 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/CIN0;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[11]": {
+          "hide_name": 0,
+          "bits": [ 9572 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/Q0;;1;X3Y44/X05;X3Y44/X05/Q0;1;X3Y44/B0;X3Y44/B0/X05;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_14_D": {
+          "hide_name": 0,
+          "bits": [ 9571 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/F0;;1;X3Y44/XD0;X3Y44/XD0/F0;1"
+          }
+        },
+        "counter_DFF_Q_14_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9569 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/COUT0;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[12]": {
+          "hide_name": 0,
+          "bits": [ 9567 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/Q1;;1;X3Y44/B1;X3Y44/B1/Q1;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_13_D": {
+          "hide_name": 0,
+          "bits": [ 9566 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/F1;;1;X3Y44/XD1;X3Y44/XD1/F1;1"
+          }
+        },
+        "counter_DFF_Q_13_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9564 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/COUT1;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[13]": {
+          "hide_name": 0,
+          "bits": [ 9562 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/Q2;;1;X3Y44/X01;X3Y44/X01/Q2;1;X3Y44/B2;X3Y44/B2/X01;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_12_D": {
+          "hide_name": 0,
+          "bits": [ 9561 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/F2;;1;X3Y44/XD2;X3Y44/XD2/F2;1"
+          }
+        },
+        "counter_DFF_Q_12_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9559 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/COUT2;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[14]": {
+          "hide_name": 0,
+          "bits": [ 9557 ] ,
+          "attributes": {
+            "ROUTING": "X3Y43/Q0;;1;X3Y43/SN10;X3Y43/SN10/Q0;1;X3Y44/B3;X3Y44/B3/S111;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_11_D": {
+          "hide_name": 0,
+          "bits": [ 9556 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/F3;;1;X3Y44/N230;X3Y44/N230/F3;1;X3Y43/X08;X3Y43/X08/N231;1;X3Y43/D0;X3Y43/D0/X08;1"
+          }
+        },
+        "$PACKER_GND": {
+          "hide_name": 1,
+          "bits": [ 9714 ] ,
+          "attributes": {
+            "ROUTING": " "
+          }
+        },
+        "$PACKER_VCC": {
+          "hide_name": 1,
+          "bits": [ 9713 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/C4;X3Y44/C4/X08;1;X3Y44/X08;X3Y44/X08/VCC;1;X2Y44/C3;X2Y44/C3/S262;1;X2Y42/S260;X2Y42/S260/VCC;1;X2Y42/VCC;;1;X3Y44/C0;X3Y44/C0/N262;1;X3Y46/N260;X3Y46/N260/VCC;1;X3Y46/VCC;;1;X1Y44/C2;X1Y44/C2/N261;1;X1Y45/N260;X1Y45/N260/VCC;1;X3Y44/C3;X3Y44/C3/N241;1;X3Y45/N240;X3Y45/N240/VCC;1;X3Y45/VCC;;1;X5Y44/C0;X5Y44/C0/S242;1;X5Y42/S240;X5Y42/S240/VCC;1;X5Y42/VCC;;1;X1Y44/C5;X1Y44/C5/S222;1;X1Y42/S220;X1Y42/S220/VCC;1;X1Y42/VCC;;1;X5Y44/C1;X5Y44/C1/N262;1;X5Y46/N260;X5Y46/N260/VCC;1;X5Y46/VCC;;1;X1Y44/C4;X1Y44/C4/S221;1;X1Y43/S220;X1Y43/S220/VCC;1;X1Y43/VCC;;1;X4Y44/C3;X4Y44/C3/N241;1;X4Y45/N240;X4Y45/N240/VCC;1;X4Y45/VCC;;1;X5Y44/C2;X5Y44/C2/W261;1;X6Y44/W260;X6Y44/W260/VCC;1;X6Y44/VCC;;1;X4Y44/C5;X4Y44/C5/W261;1;X5Y44/W260;X5Y44/W260/VCC;1;X5Y44/VCC;;1;X50Y27/C4;X50Y27/C4/E242;1;X48Y27/E240;X48Y27/E240/VCC;1;X48Y27/VCC;;1;X3Y44/C5;X3Y44/C5/S221;1;X3Y43/S220;X3Y43/S220/VCC;1;X3Y43/VCC;;1;X1Y44/C3;X1Y44/C3/N241;1;X1Y45/N240;X1Y45/N240/VCC;1;X1Y45/VCC;;1;X2Y44/C2;X2Y44/C2/E262;1;X0Y44/E260;X0Y44/E260/VCC;1;X0Y44/VCC;;1;X2Y44/C0;X2Y44/C0/N242;1;X2Y46/N240;X2Y46/N240/VCC;1;X2Y46/VCC;;1;X3Y44/C2;X3Y44/C2/S262;1;X3Y42/S260;X3Y42/S260/VCC;1;X3Y42/VCC;;1;X4Y44/C2;X4Y44/C2/N262;1;X4Y46/N260;X4Y46/N260/VCC;1;X4Y46/VCC;;1;X2Y44/C4;X2Y44/C4/N201;1;X2Y45/N200;X2Y45/N200/VCC;1;X2Y45/VCC;;1;X2Y44/C5;X2Y44/C5/S201;1;X2Y43/S200;X2Y43/S200/VCC;1;X2Y43/VCC;;1;X2Y44/C1;X2Y44/C1/X04;1;X2Y44/X04;X2Y44/X04/VCC;1;X2Y44/VCC;;1;X1Y44/C1;X1Y44/C1/N242;1;X1Y46/N240;X1Y46/N240/VCC;1;X1Y46/VCC;;1;X3Y44/C1;X3Y44/C1/X04;1;X3Y44/X04;X3Y44/X04/VCC;1;X3Y44/VCC;;1;X1Y44/C0;X1Y44/C0/X04;1;X1Y44/X04;X1Y44/X04/VCC;1;X1Y44/VCC;;1;X4Y44/C1;X4Y44/C1/S241;1;X4Y43/S240;X4Y43/S240/VCC;1;X4Y43/VCC;;1;X4Y44/C0;X4Y44/C0/S262;1;X4Y42/S260;X4Y42/S260/VCC;1;X4Y42/VCC;;1;X4Y44/C4;X4Y44/C4/X08;1;X4Y44/X08;X4Y44/X08/VCC;1;X4Y44/VCC;;1"
+          }
+        },
+        "counter_DFF_Q_10_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9552 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/COUT4;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter_DFF_Q_11_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 9551 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/COUT3;;1",
+            "src": "blink.v:11.20-11.31|/usr/bin/../share/yosys/gowin/arith_map.v:57.7-63.5|/usr/bin/../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[15]": {
+          "hide_name": 0,
+          "bits": [ 9549 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/Q4;;1;X3Y44/X03;X3Y44/X03/Q4;1;X3Y44/B4;X3Y44/B4/X03;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_10_D": {
+          "hide_name": 0,
+          "bits": [ 9548 ] ,
+          "attributes": {
+            "ROUTING": "X3Y44/F4;;1;X3Y44/XD4;X3Y44/XD4/F4;1"
+          }
+        },
+        "counter[24]": {
+          "hide_name": 0,
+          "bits": [ 9546 ] ,
+          "attributes": {
+            "ROUTING": "X5Y46/S820;X5Y46/S820/S242;1;X5Y50/W820;X5Y50/W820/S824;1;X2Y50/N270;X2Y50/N270/E828;1;X2Y49/X06;X2Y49/X06/N271;1;X2Y49/A7;X2Y49/A7/X06;1;X5Y44/Q4;;1;X5Y44/S240;X5Y44/S240/Q4;1;X5Y44/B1;X5Y44/B1/S240;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_1_D": {
+          "hide_name": 0,
+          "bits": [ 9545 ] ,
+          "attributes": {
+            "ROUTING": "X5Y44/F1;;1;X5Y44/S100;X5Y44/S100/F1;1;X5Y44/D4;X5Y44/D4/S100;1"
+          }
+        },
+        "counter[25]": {
+          "hide_name": 0,
+          "bits": [ 9542 ] ,
+          "attributes": {
+            "ROUTING": "X5Y45/S270;X5Y45/S270/S131;1;X5Y47/S270;X5Y47/S270/S272;1;X5Y49/W270;X5Y49/W270/S272;1;X3Y49/A6;X3Y49/A6/W272;1;X5Y44/Q2;;1;X5Y44/S130;X5Y44/S130/Q2;1;X5Y44/B2;X5Y44/B2/S130;1",
+            "src": "blink.v:8.16-8.23"
+          }
+        },
+        "counter_DFF_Q_D": {
+          "hide_name": 0,
+          "bits": [ 9541 ] ,
+          "attributes": {
+            "ROUTING": "X5Y44/F2;;1;X5Y44/XD2;X5Y44/XD2/F2;1"
+          }
+        },
+        "clk_IBUF_I_O": {
+          "hide_name": 0,
+          "bits": [ 9538 ] ,
+          "attributes": {
+            "ROUTING": "X0Y6/S830;X0Y6/S830/F6;5;X0Y14/S800;X0Y14/S800/S838;5;X0Y22/S810;X0Y22/S810/S808;5;X0Y30/N210;X0Y30/N210/S818;5;X0Y28/N240;X0Y28/N240/N212;5;X0Y27/CLK0;X0Y27/CLK0/N241;5;X0Y6/F6;;5;X3Y43/CLK1;X3Y43/CLK1/GB10;5;X4Y44/CLK0;X4Y44/CLK0/GB10;5;X4Y44/CLK1;X4Y44/CLK1/GB10;5;X4Y43/CLK2;X4Y43/CLK2/GB10;5;X4Y43/CLK1;X4Y43/CLK1/GB10;5;X1Y43/CLK0;X1Y43/CLK0/GB10;5;X1Y43/CLK2;X1Y43/CLK2/GB10;5;X1Y44/CLK1;X1Y44/CLK1/GB10;5;X1Y44/CLK2;X1Y44/CLK2/GB10;5;X5Y44/CLK0;X5Y44/CLK0/GB10;5;X2Y44/CLK0;X2Y44/CLK0/GB10;5;X2Y43/CLK1;X2Y43/CLK1/GB10;5;X3Y43/CLK2;X3Y43/CLK2/GB10;5;X2Y44/CLK2;X2Y44/CLK2/GB10;5;X3Y44/CLK0;X3Y44/CLK0/GB10;5;X3Y44/CLK1;X3Y44/CLK1/GB10;5;X0Y43/GB10;X2Y43/GBO0/GT00;5;X3Y43/CLK0;X3Y43/CLK0/GB10;5;X2Y28/GT00;X2Y46/GT00/SPINE17;5;X0Y44/GB10;X2Y44/GBO0/GT00;5;X3Y44/CLK2;X3Y44/CLK2/GB10;5;X5Y44/CLK2;X5Y44/CLK2/GB10;5;X27Y27/SPINE17;X27Y27/SPINE17/TLBDCLK2;5;X6Y28/GT00;X6Y46/GT00/SPINE17;5;X5Y44/GB10;X6Y44/GBO0/GT00;5;X5Y44/CLK1;X5Y44/CLK1/GB10;5"
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 9533 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "blink.v:4.16-4.19"
+          }
+        }
+      }
+    }
+  }
+}
