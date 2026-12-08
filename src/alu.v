@@ -9,7 +9,7 @@ module alu #(
     output reg zero
 );
 
-    always @(*) begin
+    always_comb begin
         carry = 0;
         case(op)
             4'h01: result = b;
