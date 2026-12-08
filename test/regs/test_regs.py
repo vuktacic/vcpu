@@ -264,6 +264,7 @@ async def test_priority(dut):
         dut.load_b.value = 1
         dut.b_inc.value = 1
         dut.b_dec.value = 1
+        z_before = int(dut.z_out.value)
         await RisingEdge(dut.clk)
         await Timer(1, units="ns")
         dut.load_b.value = 0
@@ -271,6 +272,7 @@ async def test_priority(dut):
         dut.b_dec.value = 0
 
         assert dut.b_out.value == b, f"b_out should be {b} after load_b, got {dut.b_out.value}"
+        assert dut.z_out.value == z_before, f"z_out should be {z_before} after load_b, got {dut.z_out.value}"
 
         # now test b_inc takes priority over b_dec
         dut.b_inc.value = 1
@@ -279,3 +281,7 @@ async def test_priority(dut):
         await Timer(1, units="ns")
         dut.b_inc.value = 0
         dut.b_dec.value = 0
+        
+        expected_b_out = (b + 1) % 256
+        assert dut.b_out.value == expected_b_out, f"b_out should be {expected_b_out} after b_inc, got {dut.b_out.value}"
+        assert dut.z_out.value == (1 if expected_b_out == 0 else 0), f"z_out should be {1 if expected_b_out == 0 else 0} after b_inc, got {dut.z_out.value}"
