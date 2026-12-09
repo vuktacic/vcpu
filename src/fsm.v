@@ -42,6 +42,8 @@ module fsm #(
     OP_TAB = 6'h0F, OP_TBA = 6'h10, OP_INCB = 6'h11,
     OP_DECB = 6'h12, OP_NOP  = 6'h13;
 
+    localparam SEL_PC = 2'b00, SEL_OP = 2'b01, SEL_B = 2'b10;
+
     wire[7:0] instr = (state == DECODE) ? mem_data : ir;
     wire[7:2] opc = instr[7:2];
     wire[1:0] src = instr[1:0];
@@ -118,6 +120,77 @@ module fsm #(
     assign halt = (state == HALT);
     assign b_sel = (opc == OP_CALL);
     assign pc_sel = (opc == OP_RET || src == 2'b10) ? 1 : 0;
+
+
+    always @(*) begin
+        // set everything to zero
+        clear = 0;
+        load_a = 0;
+        load_b = 0;
+        load_z = 0;
+        load_c = 0;
+        b_inc = 0;
+        b_dec = 0;
+        load_pc = 0;
+        pc_inc = 0;
+        we = 0;
+        addr_sel = SEL_PC;
+
+        case(state)
+            FETCH: pc_inc = 1;
+
+            FETCHOP: pc_inc = 1;
+
+            MEMREAD: begin
+                if(src == 2'b01) addr_sel = SEL_OP;
+                else if(src == 2'b11) addr_sel = SEL_B;
+            end
+
+            EXEC: begin
+                if(valid) begin
+                    case(opc)
+                        OP_LD, OP_AND, OP_OR, OP_XOR, OP_TBA: begin
+                            load_a = 1;
+                            load_z = 1;
+                        end
+
+                        OP_ADD, OP_SUB, OP_SHL, OP_SHR: begin
+                            load_a = 1;
+                            load_z = 1;
+                            load_c = 1;
+                        end
+
+                        OP_ST: begin
+                            we = 1;
+                            if(src == 2'b01) addr_sel = SEL_OP;
+                            else if(src == 2'b11) addr_sel = SEL_B;
+                        end
+
+                        OP_JMP: load_pc = 1;
+
+                        OP_JZ: load_pc = z_flag;
+
+                        OP_JC: load_pc = c_flag;
+
+                        OP_CALL: begin
+                            load_b = 1;
+                            load_pc = 1;
+                        end
+
+                        OP_RET: load_pc = 1;
+
+                        OP_TAB: load_b = 1;
+
+                        OP_INCB: b_inc = 1;
+
+                        OP_DECB: b_dec = 1;
+                    endcase
+                end
+            end
+        endcase
+
+        clear = load_exit;
+    end
 
 
 endmodule
