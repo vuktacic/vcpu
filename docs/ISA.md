@@ -188,8 +188,8 @@ leaving LOAD, PC = 0, addr = 0, A = 0, B = 0, Z = 0, C = 0, Halt = 0.
 ### shared
 | state | address | loads | next |
 |---|---|---|---|
-| fetch | PC | none | decode |
-| decode | PC | IR = mem data; PC++ | special |
+| fetch | PC | PC++ | decode |
+| decode | PC | IR = mem data | special |
 | fetchop | none | OP = mem data, PC++ | ST/src 00 -> exec, src 01 -> memread |
 | memread | src 01 -> OP, src 11 -> B | none | exec |
 | exec | var | check src -> var | fetch/halt |
