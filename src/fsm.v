@@ -24,7 +24,6 @@ module fsm #(
     output wire halt,
     output reg[WIDTH-1:0] op,
     output wire[3:0] alu_op,
-    output reg a_sel,
     output wire b_sel,
     output wire pc_sel,
     output wire[1:0] alu_b_sel
@@ -69,6 +68,7 @@ module fsm #(
         next_state = state;
         case(state)
             FETCH: next_state = DECODE;
+
             DECODE: begin
                 if(opc == OP_SHL || opc == OP_SHR || opc == OP_RET
                 || opc == OP_TAB || opc == OP_TBA || opc == OP_INCB
@@ -86,6 +86,7 @@ module fsm #(
             end
 
             MEMREAD: next_state = EXEC;
+
             EXEC: begin
                 if(opc == OP_HLT || !valid) next_state = HALT;
                 else next_state = FETCH;
@@ -111,5 +112,12 @@ module fsm #(
             default: valid = 0;
         endcase
     end
+
+    assign alu_op = (opc == OP_TBA) ? OP_LD[3:0] : opc[5:2];
+    assign alu_b_sel = (opc == OP_TBA) ? 2'b10 : src;
+    assign halt = (state == HALT);
+    assign b_sel = (opc == OP_CALL);
+    assign pc_sel = (opc == OP_RET || src == 2'b10) ? 1 : 0;
+
 
 endmodule
