@@ -14,6 +14,7 @@ module regs #(
     input wire b_dec,
     input wire z_in,
     input wire c_in,
+
     output reg[WIDTH-1:0] a_out,
     output reg[WIDTH-1:0] b_out,
     output reg z_out,

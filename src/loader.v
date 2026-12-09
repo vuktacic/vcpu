@@ -7,6 +7,7 @@ module loader (
 
     output wire we,
     output reg[4:0] addr,
+    output wire loading,
     output wire active,
     output wire load_exit,
     output wire dump_exit
@@ -64,6 +65,7 @@ module loader (
         // else: hold
     end
 
+    assign loading = load_flop;
     assign active = load_flop | dump_flop;
     assign we = load_flop & strobe_rise;
 

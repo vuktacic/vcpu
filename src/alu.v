@@ -4,9 +4,10 @@ module alu #(
     input [WIDTH-1:0] a,
     input [WIDTH-1:0] b,
     input [3:0] op,
+
     output reg [WIDTH-1:0] result,
-    output reg carry,
-    output reg zero
+    output reg zero,
+    output reg carry
 );
 
     always_comb begin

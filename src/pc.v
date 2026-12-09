@@ -7,6 +7,7 @@ module pc #(
     input wire load_pc,
     input wire pc_inc,
     input wire[WIDTH-1:0] pc_in,
+
     output reg[WIDTH-1:0] pc_out
 );
 

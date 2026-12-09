@@ -6,6 +6,7 @@ module mem #(
     input wire we,
     input wire[WIDTH-1:0] addr,
     input wire[WIDTH-1:0] data_in,
+
     output reg[WIDTH-1:0] data_out
 );
 
