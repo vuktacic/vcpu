@@ -7,16 +7,65 @@ on:
 jobs:
   gds:
     runs-on: ubuntu-24.04
+    env:
+      PDK_ROOT: /home/runner/pdk
+      PDK_VERSION: 54435919abffb937387ec956209f9cf5fd2dfbee
     steps:
       - name: checkout repo
         uses: actions/checkout@v6
         with:
           submodules: recursive
 
-      - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@ttgf26c
+      - name: Checkout Tiny Tapeout tools
+        uses: actions/checkout@v6
         with:
-          pdk: gf180mcuD
+          repository: TinyTapeout/tt-support-tools
+          ref: 213aaa9129cba4434c079619dd96121ba8984f9a
+          path: tt
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install Tiny Tapeout tools
+        run: pip install -r tt/requirements.txt
+
+      - name: Install GF180 PDK
+        uses: TinyTapeout/ciel-action@v1
+        with:
+          pdk_name: gf180mcuD
+          pdk_version: ${{ env.PDK_VERSION }}
+          pdk_root: ${{ env.PDK_ROOT }}
+
+      - name: Build GDS
+        run: bash .github/scripts/build-gds.sh
+
+      - name: Publish build logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: GDS_logs
+          path: runs/wokwi/
+
+      - name: Publish Tiny Tapeout submission
+        uses: actions/upload-artifact@v7
+        with:
+          name: tt_submission
+          if-no-files-found: error
+          path: |
+            src/*
+            docs/*
+            tt_submission/*
+            info.yaml
+            LICENSE
+
+      - name: Publish layout preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: gds_render
+          if-no-files-found: error
+          path: gds_render.png
 
   precheck:
     needs: gds
@@ -24,6 +73,8 @@ jobs:
     steps:
       - name: Run Tiny Tapeout Precheck
         uses: TinyTapeout/tt-gds-action/precheck@ttgf26c
+        with:
+          tools-ref: 213aaa9129cba4434c079619dd96121ba8984f9a
 
   gl_test:
     needs: gds
