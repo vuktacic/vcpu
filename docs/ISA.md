@@ -169,7 +169,7 @@ byte 1: `[ opcode (6 bits) | src (2 bits) ]`
 | address | read | write |
 |---|---|---|
 | 0x00-0x1F | memory | memory |
-| 0x20-0xFD | nothing | nothing |
+| 0x20-0xFD | 0 | nothing |
 | 0xFE | ui_in[7:0] | nothing |
 | 0xFF | uo_out[7:0] | uo_out[7:0] |
 
@@ -178,10 +178,10 @@ HLT stops the cpu.
 load & reset clear halt flag. sets PC, A, B, Z, C, Halt = 0. FSM = fetch.
 
 ### loading
-in LOAD, every STROBE writes ui_in to mem[addr], then increments addr. in DUMP mode, mem[addr] is written to uo_out, then increments addr.
-addr = 0 when LOAD or DUMP is pressed.
-defaults to LOAD when both on.
-leaving LOAD, PC = 0, addr = 0, A = 0, B = 0, Z = 0, C = 0, Halt = 0.
+in LOAD, every rising STROBE writes ui_in to mem[addr], then increments addr. in DUMP mode, every rising STROBE latches mem[addr] to uo_out, then increments addr.
+addr = 0 when entering LOAD or DUMP. LOAD has priority when both are on.
+leaving LOAD clears PC, A, B, Z, C, Halt. the CPU starts from address 0 if DUMP is off.
+DUMP holds the last latched byte (0 after reset) until the next STROBE.
 
 
 ## instruction states
