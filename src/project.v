@@ -23,6 +23,7 @@ module tt_um_vuktacic_vcpu (
 
   // loader
   wire loader_we;
+  wire loader_re;
   wire[4:0] loader_addr;
   wire loader_loading;
   wire loader_active;
@@ -67,7 +68,7 @@ module tt_um_vuktacic_vcpu (
 
   // internal
   wire[7:0] cpu_addr, read_data, alu_b, b_in, pc_in;
-  reg[7:0] last_addr, out_reg;
+  reg[7:0] last_addr, out_reg, dump_reg;
 
   // assign
 
@@ -75,7 +76,8 @@ module tt_um_vuktacic_vcpu (
   : (fsm_addr_sel == 2'b01) ? fsm_op : regs_b_out;
 
   assign read_data = (last_addr == 8'hFE) ? ui_in
-  : (last_addr == 8'hFF) ? out_reg : mem_data_out;
+  : (last_addr == 8'hFF) ? out_reg
+  : (last_addr < 8'h20) ? mem_data_out : 8'h00;
 
   assign alu_b = (fsm_alu_b_sel == 2'b00) ? fsm_op
   : (fsm_alu_b_sel == 2'b01 || fsm_alu_b_sel == 2'b11) ? read_data : regs_b_out;
@@ -88,9 +90,11 @@ module tt_um_vuktacic_vcpu (
     if(!rst_n) begin
       last_addr <= 0;
       out_reg <= 0;
+      dump_reg <= 0;
     end else begin
       last_addr <= cpu_addr;
       if(fsm_we && cpu_addr == 8'hFF) out_reg <= regs_a_out;
+      if(loader_re) dump_reg <= mem_data_out;
     end
   end
 
@@ -103,6 +107,7 @@ module tt_um_vuktacic_vcpu (
     .strobe(uio_in[2]),
 
     .we(loader_we),
+    .re(loader_re),
     .addr(loader_addr),
     .loading(loader_loading),
     .active(loader_active),
@@ -191,7 +196,7 @@ module tt_um_vuktacic_vcpu (
   );
 
   assign uo_out = loader_loading ? ui_in
-  : loader_active ? mem_data_out : out_reg;
+  : loader_active ? dump_reg : out_reg;
 
   assign uio_out = {fsm_halt, pc_out[3:0], 3'b000};
   assign uio_oe = 8'b1111_1000;

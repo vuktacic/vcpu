@@ -55,7 +55,7 @@ module fsm #(
             state <= FETCH;
             ir <= 0;
             op <= 0;
-        end else if(load_exit) state <= FETCH;
+        end else if(load_exit) state <= active ? LOADING : FETCH;
         else if(dump_exit) state <= HALT;
         else if(active) state <= LOADING;
         else begin
