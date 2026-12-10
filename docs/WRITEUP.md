@@ -98,3 +98,18 @@ Its machine-code representation is:
 `04 07 08 05 25 FF 00`
 
 The program first loads 7 into the accumulator, adds 5, writes the result to the external output register, and halts.
+
+## FPGA test
+
+I built vCPU for the Tang Nano 20K and loaded the bitstream into SRAM over JTAG. A small wrapper loads the example above through LOAD and STROBE and then lets the CPU run on the board's 27 MHz clock.
+
+In RTL simulation the CPU wrote `0x0C` (12) and asserted HALT. The FPGA netlist simulation also produced the expected LED pattern. On the board the pass pattern is just the middle two user LEDs lit, which is `001100` in binary. All six user LEDs light if the program halts with the wrong result or does not halt in time.
+
+I built and loaded the demo with `make -C fpga/vcpu prog`.
+
+
+
+# PROOF IT WORKS
+yes ik its a very shitty video but this is what i was able to do in the 15 minutes between submitting phase 1 and the deadline for phase 2
+
+[video of 7 + 5 program](https://drive.google.com/file/d/14VrZI1Z1RLVozmMwVQFjvlhT-5CEX9Ag/view?usp=sharing)
