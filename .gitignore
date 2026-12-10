@@ -16,3 +16,4 @@ src/config_merged.json
 **/__pycache__/
 **/results.xml
 **/gate_level_netlist.v
+tt
