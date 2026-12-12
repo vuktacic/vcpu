@@ -1,0 +1,58 @@
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+from tools.vcpu import ASSEMBLED_HEX, ROOT, monitor
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Load the assembled program onto the Tang Nano 20K.")
+    parser.add_argument("--port", type=Path, help="serial port to read after loading")
+    parser.add_argument("--once", action="store_true", help="print one status report and exit")
+    parser.add_argument("--step", action="store_true", help="load with one CPU instruction per Enter")
+    args = parser.parse_args()
+
+    if not ASSEMBLED_HEX.is_file():
+        parser.exit(1, "Run python assemble first.\n")
+
+    build = ASSEMBLED_HEX.parent
+    if args.step:
+        build = build / "step"
+    log = build / "load.log"
+    print("Building and loading the FPGA...", flush=True)
+    try:
+        build.mkdir(exist_ok=True)
+        with log.open("w") as output:
+            result = subprocess.run([
+                "make", "-C", str(ROOT / "fpga/vcpu"), "prog",
+                f"BUILD={build}", f"ASSEMBLED={ASSEMBLED_HEX}", f"STEP_MODE={int(args.step)}",
+            ], stdout=output, stderr=subprocess.STDOUT)
+        if result.returncode:
+            lines = log.read_text().splitlines()
+            errors = [line for line in lines if line.startswith(("ERROR:", "Error:"))]
+            print("\n".join((errors or lines)[-15:]))
+            parser.exit(1, f"Build or load failed. See {log}\n")
+    except OSError as error:
+        parser.exit(1, f"Could not load the FPGA: {error}\n")
+
+    print("Loaded into FPGA SRAM.")
+    port = args.port
+    if port is None:
+        ports = list(Path("/dev/serial/by-id").glob("*SIPEED*if01*"))
+        if len(ports) != 1:
+            mode = " --step" if args.step else ""
+            print(f"Use python load{mode} --port /dev/ttyUSB1 to open the serial monitor.")
+            return
+        port = ports[0]
+    try:
+        once = args.once or not sys.stdin.isatty()
+        monitor(port, once=once, timeout=3, interactive=not once, stepping=args.step)
+    except (OSError, ValueError) as error:
+        print(f"Serial status unavailable: {error}")
+    except KeyboardInterrupt:
+        return
+
+
+if __name__ == "__main__":
+    main()

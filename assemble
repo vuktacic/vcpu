@@ -1,0 +1,38 @@
+import argparse
+from pathlib import Path
+
+from tools.vcpu import ASSEMBLED_HEX, ROOT, assemble, write_hex
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Assemble a program for python load.")
+    parser.add_argument("source", nargs="?", type=Path, default=Path("add"),
+                        help="target name in assembly/ or a source path")
+    args = parser.parse_args()
+
+    folder = ROOT / "assembly"
+    source = args.source
+    if source.parent == Path("."):
+        name = source.name
+        if not name.endswith(".asm"):
+            name += ".asm"
+        target = folder / name
+        if target.is_file() or not source.is_file():
+            source = target
+
+    if not source.is_file():
+        targets = ", ".join(path.stem for path in sorted(folder.glob("*.asm")))
+        parser.exit(1, f"Assembly target not found: {args.source}\nTargets: {targets or '(none)'}\n")
+
+    try:
+        program = assemble(source.read_text())
+        ASSEMBLED_HEX.parent.mkdir(parents=True, exist_ok=True)
+        write_hex(program, ASSEMBLED_HEX)
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"{source}: {error}\n")
+
+    print(f"Assembled {source.name} ({len(program)} bytes)")
+
+
+if __name__ == "__main__":
+    main()

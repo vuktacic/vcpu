@@ -17,3 +17,5 @@ src/config_merged.json
 **/results.xml
 **/gate_level_netlist.v
 tt
+bin
+.vscode
