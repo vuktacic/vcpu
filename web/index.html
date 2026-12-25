@@ -15,6 +15,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <script type="module" src="/src/main.ts"></script>
+    <!-- Cloudflare Web Analytics, no cookies. Added by hand because no-transform in _headers stops Cloudflare adding it.
+         spa: false so the #how link doesn't count as another view. -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "12d4b60f8e8d45a987f1623203189982", "spa": false}'></script>
   </head>
   <body>
     <header class="top">

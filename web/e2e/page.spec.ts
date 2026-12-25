@@ -5,14 +5,19 @@ const output = (page: Page) => page.locator('#output-value')
 const sentence = (page: Page) => page.locator('#sentence')
 const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
 
+// the visitor counter, which playwright.config.ts blocks
+const counter = 'https://static.cloudflareinsights.com/beacon.min.js'
+
 test.beforeEach(async ({ page }) => {
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
   page.on('console', (message) => {
+    if (message.location().url === counter) return
     // Chromium logs its own note when 3D is switched off
     if (message.type() === 'error' && !/WebGL/.test(message.text())) problems.push(message.text())
   })
   page.on('request', (request) => {
+    if (request.url() === counter) return
     const { origin, protocol } = new URL(request.url())
     if (protocol.startsWith('http') && origin !== new URL(page.url()).origin && page.url() !== 'about:blank') {
       problems.push(`outside request: ${request.url()}`)
