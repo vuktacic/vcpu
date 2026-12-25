@@ -27,6 +27,11 @@ The files in `src/data` and `public/chip` are committed, because `runs/` is not.
     uv run scripts/extract.py --pdk <gf180mcuD dir> --oas <published tinytapeout.oas>
     python3 scripts/references.py --pdk <gf180mcuD dir>   # test fixtures
 
+`public/og.jpg`, the picture shown when the site is shared, is a capture of the 3D view:
+
+    npm run build && npm run preview    # leave running
+    node scripts/og.mjs
+
 ## Deploy by hand
 
     npm run build
