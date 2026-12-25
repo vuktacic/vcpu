@@ -19,11 +19,11 @@ export interface StageOptions {
 type View3D = ChipView & { onLost?: () => void }
 
 const DRAG = 5 // CSS pixels of movement that turn a click into a drag
-const WARM_UP = 1 // seconds of 3D ignored before timing it
-const SAMPLE = 2 // seconds of visible frames timed
-/** Frames a second below which 3D gives way to the floor plan. */
-const SLOW_PHONE = 30
-const SLOW_DESKTOP = 12
+const WARM_UP = 3 // seconds of 3D ignored before timing it
+const SAMPLE = 4 // seconds of visible frames timed
+/** Frames a second below which 3D gives way to the floor plan. Choppy 3D still beats none. */
+const TOO_SLOW = 8
+const LONGEST_GAP = 2 // seconds one frame can count for, so waking from sleep isn't mistaken for a slow frame
 
 function hasWebGL(): boolean {
   const gl = document.createElement('canvas').getContext('webgl2')
@@ -46,6 +46,7 @@ export class Stage {
   private readonly lowPower =
     matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600
   private autoSwitch = true
+  private retried = false
   /** Frame timing of the 3D view; null when not measuring. */
   private timing: { last: number; warm: number; time: number; frames: number } | null = null
   private readonly wired = new WeakSet<HTMLCanvasElement>()
@@ -124,6 +125,7 @@ export class Stage {
     } catch (error) {
       console.error('3D view failed to load', error)
       if (this.wanted === '3d') this.toPlan('failed')
+      this.retry()
     } finally {
       this.loading = false
     }
@@ -146,6 +148,19 @@ export class Stage {
     this.three = null
     if (this.view === view) this.toPlan('failed')
     view.dispose()
+    this.retry()
+  }
+
+  /** Try 3D once more by itself: phones drop it when you switch apps, and downloads can fail. */
+  private retry(): void {
+    if (this.retried) return
+    this.retried = true
+    const again = () => {
+      if (this.three || this.wanted !== '3d') return
+      if (document.visibilityState === 'visible') void this.load()
+      else document.addEventListener('visibilitychange', again, { once: true })
+    }
+    setTimeout(again, 1000)
   }
 
   private show(view: ChipView): void {
@@ -183,9 +198,9 @@ export class Stage {
     const timing = this.timing!
     if (document.visibilityState !== 'visible') return
     const now = performance.now()
-    const gap = timing.last ? (now - timing.last) / 1000 : 0
+    const gap = timing.last ? Math.min((now - timing.last) / 1000, LONGEST_GAP) : 0
     timing.last = now
-    if (!gap || gap > 2) return
+    if (!gap) return
     if (timing.warm < WARM_UP) {
       timing.warm += gap
       return
@@ -195,7 +210,7 @@ export class Stage {
     if (timing.time < SAMPLE) return
     const fps = timing.frames / timing.time
     this.timing = null
-    if (this.autoSwitch && fps < (this.lowPower ? SLOW_PHONE : SLOW_DESKTOP)) {
+    if (this.autoSwitch && fps < TOO_SLOW) {
       this.wanted = 'plan'
       this.toPlan('slow')
     }

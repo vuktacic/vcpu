@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Browser } from '@playwright/test'
 
 test('the 3D chip loads, keeps up and can be clicked', async ({ page }) => {
   await page.goto('/')
@@ -40,4 +40,47 @@ test('the 3D chip loads, keeps up and can be clicked', async ({ page }) => {
   await expect(page.locator('#region-title')).toHaveText('RAM')
   await page.getByRole('button', { name: '2D' }).click()
   await expect(page.getByRole('button', { name: '2D' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+// a phone whose frames take this long
+async function onPhone(browser: Browser, baseURL: string | undefined, frame: number) {
+  const context = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+  await context.addInitScript((ms) => {
+    window.requestAnimationFrame = (draw) => window.setTimeout(() => draw(performance.now()), ms)
+  }, frame)
+  const page = await context.newPage()
+  await page.goto('/')
+  await expect(page.locator('#stage-view')).toHaveAttribute('data-kind', '3d', { timeout: 20_000 })
+  return page
+}
+
+test('a choppy phone keeps 3D', async ({ browser, baseURL }) => {
+  const page = await onPhone(browser, baseURL, 80) // about 12 fps
+  await page.waitForTimeout(10_000)
+  await expect(page.locator('#stage-view')).toHaveAttribute('data-kind', '3d')
+})
+
+for (const ms of [250, 2500]) {
+  test(`${ms} ms a frame gives way to the flat plan`, async ({ browser, baseURL }) => {
+    const page = await onPhone(browser, baseURL, ms)
+    await expect(page.locator('#stage-view')).toHaveAttribute('data-kind', 'plan', { timeout: 25_000 })
+    await page.locator('#view-3d').click()
+    await expect(page.locator('#stage-view')).toHaveAttribute('data-kind', '3d')
+  })
+}
+
+test('3D comes back after the browser drops it, once', async ({ page }) => {
+  await page.goto('/')
+  const stage = page.locator('#stage-view')
+  const drop = () =>
+    page.locator('#stage-view canvas').evaluate((canvas: HTMLCanvasElement) =>
+      canvas.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext())
+  await expect(stage).toHaveAttribute('data-kind', '3d', { timeout: 20_000 })
+  await drop()
+  await expect(stage).toHaveAttribute('data-kind', 'plan')
+  await expect(stage).toHaveAttribute('data-kind', '3d', { timeout: 20_000 })
+  await drop()
+  await expect(stage).toHaveAttribute('data-kind', 'plan')
+  await page.waitForTimeout(3000)
+  await expect(stage).toHaveAttribute('data-kind', 'plan')
 })
