@@ -9,7 +9,7 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
 await page.goto(url)
 await page.addStyleTag({
   content: `
-    #stage-view { position: fixed !important; inset: 0 0 0 330px !important; height: auto !important; z-index: 1000; }
+    #stage-view { position: fixed !important; inset: 45px 40px 45px 370px !important; height: auto !important; z-index: 1000; }
     .chip-labels { display: none; }
     #og { position: fixed; inset: 0; z-index: 999; background: #07080b; padding: 0 0 56px 56px;
       display: flex; flex-direction: column; justify-content: flex-end; }
