@@ -16,8 +16,9 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <script type="module" src="/src/main.ts"></script>
     <!-- Cloudflare Web Analytics, no cookies. Added by hand because no-transform in _headers stops Cloudflare adding it.
-         spa: false so the #how link doesn't count as another view. -->
-    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "12d4b60f8e8d45a987f1623203189982", "spa": false}'></script>
+         spa: false so the #how link doesn't count as another view.
+         send: the default address rejects this site, its own one works. -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "12d4b60f8e8d45a987f1623203189982", "spa": false, "send": {"to": "/cdn-cgi/rum"}}'></script>
   </head>
   <body>
     <header class="top">
