@@ -1,0 +1,99 @@
+/* zero specificity, so the page can size and position the container as it likes */
+:where(.chip-stage) {
+  position: relative;
+  overflow: hidden;
+  background: #07080b;
+}
+
+.chip-stage > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.chip-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chip-labels[hidden] {
+  display: none;
+}
+
+.chip-labels svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  fill: none;
+  stroke-width: 1;
+}
+
+/* an annotation on a drawing: type and one accent rule, with a dark edge to stay readable over light */
+.chip-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: 168px;
+  margin: 0;
+  padding: 2px 5px 3px;
+  border: 0;
+  border-radius: 0;
+  background: rgb(7 8 11 / 0.62);
+  color: #f1f3f6;
+  font: 12px/1.3 system-ui, sans-serif;
+  text-shadow: 0 0 3px #07080b, 0 0 3px #07080b;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.chip-label strong {
+  display: block;
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip-label:hover strong,
+.chip-label[aria-pressed='true'] strong {
+  color: var(--accent);
+}
+
+.chip-label[aria-pressed='true'] strong {
+  border-bottom-width: 3px;
+}
+
+.chip-label:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 0;
+}
+
+/* its region is outside the view; the title waits at the edge */
+.chip-label.away:not(:hover, :focus-visible) {
+  opacity: 0.65;
+}
+
+/* in 3D a finger on a label turns the chip, as it does on the canvas */
+.chip-stage[data-kind='3d'] .chip-label {
+  touch-action: none;
+}
+
+@media (max-width: 520px) {
+  .chip-label {
+    max-width: 140px;
+    padding: 1px 4px 2px;
+    font-size: 11px;
+  }
+
+  .chip-label strong {
+    font-size: 12px;
+  }
+}

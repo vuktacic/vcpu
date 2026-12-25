@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>vcpu: watch an 8-bit CPU run</title>
+    <meta name="description" content="The layout of an 8-bit CPU in 3D, with its wires lighting up as programs run.">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cpu.vuktacic.com/">
+    <meta property="og:title" content="vcpu: watch an 8-bit CPU run">
+    <meta property="og:description" content="An 8-bit CPU I designed, simulated gate by gate in your browser.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1><span class="mark">vcpu</span> <a class="tagline" href="https://vuktacic.com/">vuktacic.com</a></h1>
+      <section class="controls" aria-label="Controls">
+        <button type="button" id="stop" title="Stop (Space)">Stop</button>
+        <button type="button" id="step" title="One instruction (S or .)">Step</button>
+        <button type="button" id="run" title="Run (Space)">Run</button>
+        <button type="button" id="restart" title="Restart (R)">Restart</button>
+        <select id="speed" aria-label="Speed"></select>
+        <label class="loop"><input type="checkbox" id="loop"> Loop</label>
+        <p class="visually-hidden"><span id="sentence"></span> <span id="note"></span></p>
+        <p class="visually-hidden" id="announce" aria-live="polite"></p>
+      </section>
+      <nav>
+        <label class="hex"><input type="checkbox" id="hex"> Hex numbers</label>
+        <a href="#how">%HOW_TITLE%</a>
+        <a href="https://github.com/vuktacic/vcpu">GitHub</a>
+      </nav>
+    </header>
+    <noscript><p class="noscript">This page runs a simulation of the chip, so it needs JavaScript.</p></noscript>
+
+    <main>
+      <div class="tool">
+        <section class="stage" id="stage" aria-label="The chip">
+          <div class="stage-area">
+            <div id="stage-view"></div>
+            <div id="view-kind" role="group" aria-label="Chip view">
+              <button type="button" id="view-3d">3D</button>
+              <button type="button" id="view-plan">2D</button>
+            </div>
+            <div class="region-card" id="region-card" role="region" aria-labelledby="region-title" hidden>
+              <h2 id="region-title"></h2>
+              <button type="button" class="close" id="region-close" aria-label="Close">×</button>
+              <div id="region-about"></div>
+              <p class="now" id="region-now"></p>
+            </div>
+          </div>
+          <div class="stage-bar" id="stage-bar">
+            <p id="stage-message" role="status"></p>
+            <button type="button" id="labels">Hide labels</button>
+            <button type="button" id="reset-view">Reset view</button>
+          </div>
+        </section>
+
+        <section class="editor" id="editor" aria-labelledby="editor-title">
+          <h2 id="editor-title" class="visually-hidden">Program</h2>
+          <div class="editor-top">
+            <select id="program" aria-label="Program"></select>
+            <button type="button" id="open">Open</button>
+            <button type="button" id="save">Save</button>
+            <input type="file" id="file" accept=".asm,.txt,text/plain" hidden>
+          </div>
+          <div class="code">
+            <div class="gutter" aria-hidden="true"><div id="gutter"></div></div>
+            <div class="code-area">
+              <div class="highlight" aria-hidden="true"><div id="highlight"></div></div>
+              <textarea id="source" aria-label="Program text" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+            </div>
+          </div>
+          <p class="problem" id="problem"></p>
+          <p class="quiet" id="stale" hidden>The chip is still running the previous version.</p>
+          <div class="load-row">
+            <div>
+              <p id="byte-count"></p>
+              <p class="quiet" id="load-status" role="status"></p>
+            </div>
+            <button type="button" id="load">Load onto chip</button>
+          </div>
+          <a class="reference" href="https://github.com/vuktacic/vcpu/blob/main/docs/ISA.md#instructions" target="_blank" rel="noopener">Instructions</a>
+        </section>
+
+        <div class="panels">
+          <section class="panel ram" aria-labelledby="ram-title" style="--region: #5aa9ff">
+            <div class="ram-head">
+              <h2 id="ram-title" class="keyed">RAM <span class="quiet">32 bytes</span></h2>
+              <ol class="phases" id="phases" aria-label="Clock ticks in this instruction"></ol>
+            </div>
+            <ol id="ram-cells"></ol>
+            <ul class="legend">
+              <li><i class="current"></i>this instruction</li>
+              <li><i class="read"></i>being read</li>
+              <li><i class="written"></i>last written</li>
+            </ul>
+          </section>
+
+          <section class="panel history" aria-labelledby="history-title">
+            <div class="trace">
+              <h2 id="history-title">History</h2>
+              <p class="quiet" id="history-empty">Nothing has run yet.</p>
+              <ol id="history-list" tabindex="0" aria-labelledby="history-title"></ol>
+            </div>
+            <div class="output-log">
+              <h2 id="output-history-title">Output</h2>
+              <ol id="output-history" tabindex="0" aria-labelledby="output-history-title"></ol>
+            </div>
+          </section>
+
+          <section class="panel registers" id="registers" aria-labelledby="registers-title">
+            <h2 id="registers-title">Registers</h2>
+            <dl>
+              <div style="--region: #ff9d4d"><dt>A <span class="visually-hidden">working number</span></dt><dd id="reg-a">0</dd></div>
+              <div style="--region: #f4d35e"><dt>B <span class="visually-hidden">second number</span></dt><dd id="reg-b">0</dd></div>
+              <div style="--region: #7ddc8a"><dt>PC <span class="visually-hidden">next address</span></dt><dd id="reg-pc">0</dd></div>
+              <div style="--region: #ff9d4d"><dt>Zero flag <span class="visually-hidden">last result was 0</span></dt><dd id="reg-z">0</dd></div>
+              <div style="--region: #ff9d4d"><dt>Carry flag <span class="visually-hidden">result didn't fit</span></dt><dd id="reg-c">0</dd></div>
+            </dl>
+            <div class="ports">
+              <label for="input-field">Input</label>
+              <input type="text" id="input-field" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="input-help input-error">
+              <span class="visually-hidden" id="input-help">Separate multiple values with commas.</span>
+              <span id="output-title">Output</span>
+              <span id="output-value" aria-labelledby="output-title">0</span>
+            </div>
+            <p class="problem" id="input-error" aria-live="polite"></p>
+            <ol class="queue" id="input-queue" aria-label="Input list"></ol>
+          </section>
+        </div>
+
+        <a class="strip" href="#how"><span><b>%HOW_TITLE%</b> %STRIP%</span><span aria-hidden="true">↓</span></a>
+      </div>
+
+      <section class="how" id="how" aria-labelledby="how-title">
+        <!-- writeup -->
+      </section>
+    </main>
+
+    <dialog id="replace" aria-labelledby="replace-title">
+      <form method="dialog">
+        <h2 id="replace-title">Replace your unsaved program?</h2>
+        <p>The text in the editor has changes that aren't saved. Replacing it throws them away.</p>
+        <div>
+          <button value="keep" autofocus>Keep editing</button>
+          <button value="replace">Replace</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

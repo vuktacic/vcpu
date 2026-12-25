@@ -1,0 +1,13 @@
+{
+  "label3D": {
+    "rotateMs": 800,
+    "panMs": 800,
+    "zoomMs": 800
+  },
+  "label2D": {
+    "panMs": 700,
+    "zoomMs": 700
+  },
+  "reset3DMs": 800,
+  "reset2DMs": 700
+}
